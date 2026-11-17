@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>netstandard2.1</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+        <AssemblyName>FixedNoSkillDrain</AssemblyName>
+        <Version>0.1.0</Version>
+    </PropertyGroup>
+    <Import Project="GameReferences.props" />
+    <ItemGroup>
+        <Compile Include="GameIntegration/**/*.cs" />
+        <Compile Include=".build/PluginVersion.g.cs" />
+    </ItemGroup>
+    <Target Name="GeneratePluginVersion" BeforeTargets="CoreCompile">
+        <MakeDir Directories="$(MSBuildProjectDirectory)/.build" />
+        <WriteLinesToFile
+            File="$(MSBuildProjectDirectory)/.build/PluginVersion.g.cs"
+            Lines="// &lt;auto-generated /&gt;&#xA;namespace FixedNoSkillDrain { internal static class BuildInfo { internal const string Version = &quot;$(Version)&quot;%3B } }"
+            Overwrite="true"
+            WriteOnlyWhenDifferent="true"
+        />
+    </Target>
+</Project>

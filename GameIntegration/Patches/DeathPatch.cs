@@ -1,0 +1,58 @@
+using System;
+using System.Reflection;
+using HarmonyLib;
+using UnityEngine;
+
+namespace FixedNoSkillDrain
+{
+    /// <summary>Preserves the timer of an already protected local death without changing other death behavior.</summary>
+    [HarmonyPatch(typeof(Player), nameof(Player.OnDeath))]
+    internal static class DeathPatch
+    {
+        private static readonly FieldInfo _deathTime = AccessTools.Field(typeof(Player), "m_timeSinceDeath")
+            ?? throw new MissingFieldException("Player.m_timeSinceDeath");
+
+        /// <summary>Checks the expected timer field before installing the patch.</summary>
+        /// <exception cref="InvalidOperationException">The installed game's timer field is not a float.</exception>
+        internal static void ValidateGameApi()
+        {
+            if (_deathTime.FieldType != typeof(float))
+            {
+                throw new InvalidOperationException("Player.m_timeSinceDeath must be a float.");
+            }
+        }
+
+        private static void Prefix(Player __instance, out float? __state)
+        {
+            __state = null;
+            if (__instance != Player.m_localPlayer)
+            {
+                return;
+            }
+
+            float previousDeathTime = (float)_deathTime.GetValue(__instance);
+            if (previousDeathTime <= __instance.m_hardDeathCooldown)
+            {
+                __state = previousDeathTime;
+            }
+        }
+
+        private static Exception? Finalizer(Player __instance, float? __state, Exception? __exception)
+        {
+            if (__state.HasValue)
+            {
+                try
+                {
+                    _deathTime.SetValue(__instance, __state.Value);
+                }
+                catch (Exception exception)
+                {
+                    // A restoration failure must not replace an exception raised by the original death handler.
+                    Debug.LogException(exception);
+                }
+            }
+
+            return __exception;
+        }
+    }
+}
