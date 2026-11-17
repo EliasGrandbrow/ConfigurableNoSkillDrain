@@ -1,21 +1,16 @@
 using System;
-using System.Collections.Generic;
 using System.Reflection;
-using System.Reflection.Emit;
 using HarmonyLib;
+using UnityEngine;
 
 namespace FixedNoSkillDrain
 {
-    /// <summary>Skips only the death-timer reset when the local player is already protected.</summary>
+    /// <summary>Preserves the timer of an already protected local death without changing other death behavior.</summary>
     [HarmonyPatch(typeof(Player), nameof(Player.OnDeath))]
     internal static class DeathPatch
     {
         private static readonly FieldInfo _deathTime = AccessTools.Field(typeof(Player), "m_timeSinceDeath")
             ?? throw new MissingFieldException("Player.m_timeSinceDeath");
-        private static readonly AccessTools.FieldRef<Player, float> _timeSinceDeath = AccessTools.FieldRefAccess<Player, float>(
-            _deathTime.Name
-        );
-        private static readonly MethodInfo _resetDeathTimer = AccessTools.Method(typeof(DeathPatch), nameof(ResetDeathTimer));
 
         /// <summary>Checks the expected timer field before installing the patch.</summary>
         /// <exception cref="InvalidOperationException">The installed game's timer field is not a float.</exception>
@@ -27,39 +22,37 @@ namespace FixedNoSkillDrain
             }
         }
 
-        private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        private static void Prefix(Player __instance, out float? __state)
         {
-            var code = new List<CodeInstruction>(instructions);
-            CodeInstruction? reset = null;
-            int resetCount = 0;
-            foreach (var instruction in code)
-            {
-                if (instruction.opcode == OpCodes.Stfld && Equals(instruction.operand, _deathTime))
-                {
-                    reset = instruction;
-                    resetCount++;
-                }
-            }
-
-            if (resetCount != 1 || reset == null)
-            {
-                throw new InvalidOperationException($"Expected exactly one Player.OnDeath timer reset; found {resetCount}.");
-            }
-
-            // Keep the original instruction's labels and exception blocks. Both operations consume (Player, float).
-            reset.opcode = OpCodes.Call;
-            reset.operand = _resetDeathTimer;
-            return code;
-        }
-
-        private static void ResetDeathTimer(Player player, float resetValue)
-        {
-            if (player == Player.m_localPlayer && _timeSinceDeath(player) <= player.m_hardDeathCooldown)
+            __state = null;
+            if (__instance != Player.m_localPlayer)
             {
                 return;
             }
 
-            _timeSinceDeath(player) = resetValue;
+            float previousDeathTime = (float)_deathTime.GetValue(__instance);
+            if (previousDeathTime <= __instance.m_hardDeathCooldown)
+            {
+                __state = previousDeathTime;
+            }
+        }
+
+        private static Exception? Finalizer(Player __instance, float? __state, Exception? __exception)
+        {
+            if (__state.HasValue)
+            {
+                try
+                {
+                    _deathTime.SetValue(__instance, __state.Value);
+                }
+                catch (Exception exception)
+                {
+                    // A restoration failure must not replace an exception raised by the original death handler.
+                    Debug.LogException(exception);
+                }
+            }
+
+            return __exception;
         }
     }
 }

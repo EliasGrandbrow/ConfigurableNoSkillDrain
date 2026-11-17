@@ -7,5 +7,5 @@
 - Use CSharpier 1.4.0 with width 140: run ./format.ps1 and ./format.ps1 -Check after C# edits.
 - Mark deferred work with comments beginning with // [todo].
 - Version is defined once in FixedNoSkillDrain.csproj. Increment only when preparing a release, not on ordinary edits, commits, or test builds. Do not edit generated version files.
-- Never catch or replace death-handler exceptions. Intercept only the single m_timeSinceDeath store in Player.OnDeath; skip it for an already protected local player. Keep instruction labels/exception blocks, require exactly one matching store, and do not capture or restore a timer value.
+- Keep the patch simple: capture the timer for a protected local death in a Harmony Prefix and restore it in a Finalizer. Return the original death-handler exception unchanged; any restoration failure must only be logged and must not replace it. Do not use a transpiler for this behavior.
 - Do not claim in-game verification from a successful build. Run tests only for meaningful changes, not after every minor edit.
