@@ -3,7 +3,7 @@ using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 
-namespace FixedNoSkillDrain
+namespace NoNoSkillDrainReset
 {
     /// <summary>Preserves the timer of an already protected local death without changing other death behavior.</summary>
     [HarmonyPatch(typeof(Player), nameof(Player.OnDeath))]
