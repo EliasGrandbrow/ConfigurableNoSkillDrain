@@ -1,4 +1,4 @@
-# NoNoSkillDrainReset 0.1.0
+# No NoSkillDrain Reset 0.1.0
 
 A minimal client-side BepInEx micromod for Valheim that stops repeated protected deaths from restarting the existing No Skill Drain window.
 
@@ -17,7 +17,7 @@ A Harmony Prefix checks whether the local player is already protected and, only 
 
 ## Independence and compatibility
 
-No SecondChance dependency exists. Each mod can be installed and used alone. NoNoSkillDrainReset changes only protection refresh; SecondChance controls recoverable XP banks when installed separately. Their roles should remain independent.
+No SecondChance dependency exists. Each mod can be installed and used alone. No NoSkillDrain Reset changes only protection refresh; SecondChance controls recoverable XP banks when installed separately. Their roles should remain independent.
 
 Once SecondChance no longer restores the timer itself, the two mods do not require a relative Harmony patch order: SecondChance observes protection and handles banks, while this mod restores the pre-death timer after protected deaths. Installing a legacy SecondChance build that also restores the timer is redundant and should be avoided for a clean test.
 

@@ -5,7 +5,7 @@ using HarmonyLib;
 namespace NoNoSkillDrainReset
 {
     /// <summary>Prevents protected deaths from restarting the existing No Skill Drain window.</summary>
-    [BepInPlugin(Id, "NoNoSkillDrainReset", BuildInfo.Version)]
+    [BepInPlugin(Id, "No NoSkillDrain Reset", BuildInfo.Version)]
     public sealed class Plugin : BaseUnityPlugin
     {
         /// <summary>Stable BepInEx identifier and Harmony patch owner for this independent plugin.</summary>
@@ -19,13 +19,13 @@ namespace NoNoSkillDrainReset
                 DeathPatch.ValidateGameApi();
                 _harmony = new Harmony(Id);
                 _harmony.PatchAll(typeof(Plugin).Assembly);
-                Logger.LogInfo($"NoNoSkillDrainReset {BuildInfo.Version} loaded.");
+                Logger.LogInfo($"No NoSkillDrain Reset {BuildInfo.Version} loaded.");
             }
             catch (Exception exception)
             {
                 _harmony?.UnpatchSelf();
                 enabled = false;
-                Logger.LogError("NoNoSkillDrainReset could not initialize; vanilla behavior remains enabled. " + exception);
+                Logger.LogError("No NoSkillDrain Reset could not initialize; vanilla behavior remains enabled. " + exception);
             }
         }
 
