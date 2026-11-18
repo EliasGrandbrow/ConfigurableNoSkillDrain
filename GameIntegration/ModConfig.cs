@@ -4,16 +4,16 @@ namespace ConfigurableNoSkillDrain
 {
     internal sealed class ModConfig
     {
-        public ConfigEntry<bool> PreventRefresh { get; }
+        public ConfigEntry<bool> AllowTimerResetOnDeath { get; }
         public ConfigEntry<int> ProtectionDurationSeconds { get; }
 
         public ModConfig(ConfigFile configFile)
         {
-            PreventRefresh = configFile.Bind(
+            AllowTimerResetOnDeath = configFile.Bind(
                 "Protection",
-                "PreventRefresh",
-                true,
-                "Do not restart an existing No Skill Drain protection window after another protected death."
+                "AllowTimerResetOnDeath",
+                false,
+                "Allow deaths to reset the No Skill Drain timer and restart its full duration, as in vanilla."
             );
             ProtectionDurationSeconds = configFile.Bind(
                 "Protection",
