@@ -38,7 +38,7 @@ namespace ConfigurableNoSkillDrain
                 {
                     TimerResetMode.Reset => null,
                     TimerResetMode.Preserve => timeSinceDeath,
-                    TimerResetMode.ReduceRemaining => timeSinceDeath + modConfig.DeathReductionSeconds.Value,
+                    TimerResetMode.ReduceRemaining => timeSinceDeath + modConfig.LostOnDeathSeconds.Value,
                     _ => throw new ArgumentOutOfRangeException(nameof(modConfig.TimerResetOnDeath)),
                 };
             }

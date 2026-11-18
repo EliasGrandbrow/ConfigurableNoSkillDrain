@@ -6,7 +6,7 @@ A client-side BepInEx micromod for Valheim that configures No Skill Drain durati
 
 Vanilla Player.OnDeath resets m_timeSinceDeath to zero on every death. A death during the existing protection window therefore starts that window again.
 
-A Harmony Prefix checks whether the local player is already protected. Reset leaves the vanilla reset unchanged. Preserve stores the current m_timeSinceDeath in per-call __state; ReduceRemaining stores that elapsed time plus DeathReductionSeconds. A Finalizer writes the stored value after the death handler. Increasing elapsed time shortens the remaining protection; a reduction exceeding the remaining duration expires it. Unprotected deaths retain the vanilla reset and start a new protection window. The timer continues advancing normally between deaths; it is not frozen.
+A Harmony Prefix checks whether the local player is already protected. Reset leaves the vanilla reset unchanged. Preserve stores the current m_timeSinceDeath in per-call __state; ReduceRemaining stores that elapsed time plus LostOnDeathSeconds. A Finalizer writes the stored value after the death handler. Increasing elapsed time shortens the remaining protection; a reduction exceeding the remaining duration expires it. Unprotected deaths retain the vanilla reset and start a new protection window. The timer continues advancing normally between deaths; it is not frozen.
 
 - The configured duration is applied to m_hardDeathCooldown when Player.SetLocalPlayer selects the local character. No change to skill-loss amounts, XP, items, tombstones, respawning, or character save data.
 - Configuration is loaded by BepInEx; there is no additional runtime update loop.
@@ -22,7 +22,7 @@ BepInEx creates `BepInEx/config/zortnag.configurablenoskilldrain.cfg` on first l
 | Section | Key | Default | Meaning |
 |---|---|---:|---|
 | Protection | TimerResetOnDeath | Preserve | Reset: vanilla restart; Preserve: retain the window; ReduceRemaining: shorten the window on protected deaths |
-| Protection | DeathReductionSeconds | 30 | Remaining seconds lost per protected death in ReduceRemaining mode; ignored in other modes |
+| Protection | LostOnDeathSeconds | 30 | Remaining seconds lost per protected death in ReduceRemaining mode; ignored in other modes |
 | Protection | DurationSeconds | -1 | Override protection duration in seconds; -1 preserves the game's value, 0 gives a zero-length window |
 
 The options are independent. Restart the game after changing settings. The duration applies when selecting the local character, including after switching characters/worlds, and does not affect remote characters. No timer is added or stored in character custom data. A zero-length window follows the game's timer comparison; this is not a separate switch disabling every vanilla protection behavior.
@@ -90,5 +90,5 @@ Additional configuration checks:
 - Restart and switch worlds/characters; the configured duration must apply to the newly selected local character.
 - Confirm remote player durations are not modified locally. Test DurationSeconds=0 and restoration to -1 after a restart.
 - With SecondChance, compare all three modes and a custom duration; bank creation must follow the resulting protection state.
-- With ReduceRemaining, DeathReductionSeconds=30 and 120 seconds remaining, a protected death should leave approximately 90 seconds. Repeated protected deaths should subtract the reduction each time.
+- With ReduceRemaining, LostOnDeathSeconds=30 and 120 seconds remaining, a protected death should leave approximately 90 seconds. Repeated protected deaths should subtract the reduction each time.
 - Test a zero reduction (same as Preserve), a reduction greater than the remaining window (protection expires), and an unprotected death (a fresh full window starts without an immediate reduction).
