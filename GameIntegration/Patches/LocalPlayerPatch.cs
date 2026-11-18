@@ -1,6 +1,6 @@
 using HarmonyLib;
 
-namespace NoNoSkillDrainReset
+namespace ConfigurableNoSkillDrain
 {
     /// <summary>Applies the configured protection duration when the game selects the local character.</summary>
     [HarmonyPatch(typeof(Player), nameof(Player.SetLocalPlayer))]

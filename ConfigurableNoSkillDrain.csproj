@@ -5,7 +5,7 @@
         <Nullable>enable</Nullable>
         <ImplicitUsings>disable</ImplicitUsings>
         <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-        <AssemblyName>NoNoSkillDrainReset</AssemblyName>
+        <AssemblyName>ConfigurableNoSkillDrain</AssemblyName>
         <Version>0.1.0</Version>
     </PropertyGroup>
     <Import Project="GameReferences.props" />
@@ -17,7 +17,7 @@
         <MakeDir Directories="$(MSBuildProjectDirectory)/.build" />
         <WriteLinesToFile
             File="$(MSBuildProjectDirectory)/.build/PluginVersion.g.cs"
-            Lines="// &lt;auto-generated /&gt;&#xA;namespace NoNoSkillDrainReset { internal static class BuildInfo { internal const string Version = &quot;$(Version)&quot;%3B } }"
+            Lines="// &lt;auto-generated /&gt;&#xA;namespace ConfigurableNoSkillDrain { internal static class BuildInfo { internal const string Version = &quot;$(Version)&quot;%3B } }"
             Overwrite="true"
             WriteOnlyWhenDifferent="true"
         />

@@ -1,6 +1,6 @@
 using BepInEx.Configuration;
 
-namespace NoNoSkillDrainReset
+namespace ConfigurableNoSkillDrain
 {
     internal sealed class ModConfig
     {

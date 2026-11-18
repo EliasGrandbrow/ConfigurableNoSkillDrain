@@ -3,7 +3,7 @@ param(
     [string]$BepInExCore = "$env:APPDATA\Thunderstore Mod Manager\DataFolder\Valheim\profiles\Default\BepInEx\core"
 )
 $ErrorActionPreference = 'Stop'
-$projectPath = Join-Path $PSScriptRoot 'NoNoSkillDrainReset.csproj'
+$projectPath = Join-Path $PSScriptRoot 'ConfigurableNoSkillDrain.csproj'
 & dotnet msbuild $projectPath -nologo -target:GeneratePluginVersion
 if ($LASTEXITCODE -ne 0) { throw 'Version generation failed.' }
 [xml]$projectXml = Get-Content -LiteralPath $projectPath -Raw
@@ -30,6 +30,6 @@ $references = $referencePaths | ForEach-Object { '/reference:' + $_ }
 $sources = @('GameIntegration') | ForEach-Object { Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot $_) -Filter '*.cs' -Recurse | ForEach-Object FullName }
 $sources += @(Join-Path $PSScriptRoot '.build/PluginVersion.g.cs')
 $sources += $assemblyInfoPath
-& dotnet $compiler /nologo /target:library /nostdlib+ /langversion:latest /nullable:enable "/out:$destination\NoNoSkillDrainReset.dll" $references $sources
+& dotnet $compiler /nologo /target:library /nostdlib+ /langversion:latest /nullable:enable "/out:$destination\ConfigurableNoSkillDrain.dll" $references $sources
 if ($LASTEXITCODE -ne 0) { throw 'Compilation failed.' }
-Write-Host "Built $destination\NoNoSkillDrainReset.dll"
+Write-Host "Built $destination\ConfigurableNoSkillDrain.dll"

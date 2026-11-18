@@ -1,4 +1,4 @@
-# No NoSkillDrain Reset 0.1.0
+# Configurable No Skill Drain 0.1.0
 
 A client-side BepInEx micromod for Valheim that configures No Skill Drain duration and optionally prevents protected deaths from restarting the window.
 
@@ -17,7 +17,7 @@ When PreventRefresh is enabled, a Harmony Prefix checks whether the local player
 
 ## Configuration
 
-BepInEx creates `BepInEx/config/zortnag.nonoskilldrainreset.cfg` on first load.
+BepInEx creates `BepInEx/config/zortnag.configurablenoskilldrain.cfg` on first load.
 
 | Section | Key | Default | Meaning |
 |---|---|---:|---|
@@ -28,7 +28,7 @@ The options are independent. Restart the game after changing settings. The durat
 
 ## Independence and compatibility
 
-No SecondChance dependency exists. Each mod can be installed and used alone. No NoSkillDrain Reset changes protection timing; SecondChance controls recoverable XP banks when installed separately. Their roles should remain independent.
+No SecondChance dependency exists. Each mod can be installed and used alone. Configurable No Skill Drain changes protection timing; SecondChance controls recoverable XP banks when installed separately. Their roles should remain independent.
 
 The current SecondChance build does not restore the timer itself. The two mods do not require a relative Harmony patch order: SecondChance observes protection and handles banks, while this mod restores the pre-death timer after protected deaths. Installing a legacy SecondChance build that also restores the timer is redundant and should be avoided for a clean test.
 
@@ -41,7 +41,7 @@ The plugin compiles against the locally installed game and BepInEx libraries. No
 ## Install
 
 1. Close Valheim and select a test profile containing BepInExPack_Valheim in your mod manager.
-2. Copy dist/NoNoSkillDrainReset.dll into that profile's BepInEx/plugins/NoNoSkillDrainReset/ directory.
+2. Copy dist/ConfigurableNoSkillDrain.dll into that profile's BepInEx/plugins/ConfigurableNoSkillDrain/ directory.
 3. Launch the modded game and check BepInEx/LogOutput.log for the plugin-loaded message and absence of patch errors.
 
 Install only the plugin DLL. Do not distribute copies of game, Unity, Harmony, or BepInEx DLLs. To restore vanilla protection timing, set PreventRefresh=false and DurationSeconds=-1, then restart the game, or remove the plugin. No character-data migration is required.
@@ -56,13 +56,13 @@ Requires a .NET 10 SDK for the build/compiler tools, a local Valheim installatio
 ./format.ps1 -Check
 ~~~
 
-The direct build uses the game's own framework references and writes dist/NoNoSkillDrainReset.dll without downloading build dependencies. Paths can be overridden:
+The direct build uses the game's own framework references and writes dist/ConfigurableNoSkillDrain.dll without downloading build dependencies. Paths can be overridden:
 
 ~~~powershell
 ./build.ps1 -GamePath 'D:\SteamLibrary\steamapps\common\Valheim' -BepInExCore 'D:\Profiles\Default\BepInEx\core'
 ~~~
 
-NoNoSkillDrainReset.csproj is the single source of plugin version 0.1.0; SDK and direct builds generate the BepInEx version constant from it. Local builds do not increment the version. The direct build also writes assembly version metadata.
+ConfigurableNoSkillDrain.csproj is the single source of plugin version 0.1.0; SDK and direct builds generate the BepInEx version constant from it. Local builds do not increment the version. The direct build also writes assembly version metadata.
 
 CSharpier 1.4.0 is pinned locally with width 140, four-space indentation, and CRLF line endings. format.ps1 restores its tool into .build, using a local .build/feed cache when present or NuGet otherwise. GameReferences.props provides overridable IDE/SDK references. A normal SDK build may report game/framework assembly-version conflicts; build.ps1 uses the game's references directly.
 
