@@ -25,7 +25,7 @@ namespace NoNoSkillDrainReset
         private static void Prefix(Player __instance, out float? __state)
         {
             __state = null;
-            if (__instance != Player.m_localPlayer)
+            if (__instance != Player.m_localPlayer || Plugin.ModConfig?.PreventRefresh.Value != true)
             {
                 return;
             }

@@ -1,25 +1,36 @@
 # No NoSkillDrain Reset 0.1.0
 
-A minimal client-side BepInEx micromod for Valheim that stops repeated protected deaths from restarting the existing No Skill Drain window.
+A client-side BepInEx micromod for Valheim that configures No Skill Drain duration and optionally prevents protected deaths from restarting the window.
 
 ## Behavior
 
 Vanilla Player.OnDeath resets m_timeSinceDeath to zero on every death. A death during the existing protection window therefore starts that window again.
 
-A Harmony Prefix checks whether the local player is already protected and, only then, stores the current m_timeSinceDeath in per-call __state. A Finalizer restores that value after the death handler. Unprotected deaths retain the vanilla reset and start a new protection window. The timer continues advancing normally between deaths; it is not frozen.
+When PreventRefresh is enabled, a Harmony Prefix checks whether the local player is already protected and, only then, stores the current m_timeSinceDeath in per-call __state. A Finalizer restores that value after the death handler. Unprotected deaths retain the vanilla reset and start a new protection window. The timer continues advancing normally between deaths; it is not frozen.
 
-- No change to protection duration, skill loss, XP, items, tombstones, respawning, or character save data.
-- No custom configuration or additional runtime update loop.
+- The configured duration is applied to m_hardDeathCooldown when Player.SetLocalPlayer selects the local character. No change to skill-loss amounts, XP, items, tombstones, respawning, or character save data.
+- Configuration is loaded by BepInEx; there is no additional runtime update loop.
 - Nonlocal player deaths are ignored.
 - The Finalizer returns the original death exception unchanged. A restoration failure is logged without replacing that exception.
 - A missing or incompatible timer field disables the plugin at startup and reports an error.
 - No transpiler or instruction replacement is used.
 
+## Configuration
+
+BepInEx creates `BepInEx/config/zortnag.nonoskilldrainreset.cfg` on first load.
+
+| Section | Key | Default | Meaning |
+|---|---|---:|---|
+| Protection | PreventRefresh | true | Preserve the existing protection timer on a protected death; false keeps vanilla refresh |
+| Protection | DurationSeconds | -1 | Override protection duration in seconds; -1 preserves the game's value, 0 gives a zero-length window |
+
+The options are independent. Restart the game after changing settings. The duration applies when selecting the local character, including after switching characters/worlds, and does not affect remote characters. No timer is added or stored in character custom data. A zero-length window follows the game's timer comparison; this is not a separate switch disabling every vanilla protection behavior.
+
 ## Independence and compatibility
 
-No SecondChance dependency exists. Each mod can be installed and used alone. No NoSkillDrain Reset changes only protection refresh; SecondChance controls recoverable XP banks when installed separately. Their roles should remain independent.
+No SecondChance dependency exists. Each mod can be installed and used alone. No NoSkillDrain Reset changes protection timing; SecondChance controls recoverable XP banks when installed separately. Their roles should remain independent.
 
-Once SecondChance no longer restores the timer itself, the two mods do not require a relative Harmony patch order: SecondChance observes protection and handles banks, while this mod restores the pre-death timer after protected deaths. Installing a legacy SecondChance build that also restores the timer is redundant and should be avoided for a clean test.
+The current SecondChance build does not restore the timer itself. The two mods do not require a relative Harmony patch order: SecondChance observes protection and handles banks, while this mod restores the pre-death timer after protected deaths. Installing a legacy SecondChance build that also restores the timer is redundant and should be avoided for a clean test.
 
 Other mods that change m_timeSinceDeath, m_hardDeathCooldown, or replace Player.OnDeath can conflict. This plugin does not require server installation for its intended local-character behavior; actual multiplayer behavior still requires in-game verification. With vanilla full skill deletion, that deletion remains vanilla unless another mod changes it.
 
@@ -33,7 +44,7 @@ The plugin compiles against the locally installed game and BepInEx libraries. No
 2. Copy dist/NoNoSkillDrainReset.dll into that profile's BepInEx/plugins/NoNoSkillDrainReset/ directory.
 3. Launch the modded game and check BepInEx/LogOutput.log for the plugin-loaded message and absence of patch errors.
 
-Install only the plugin DLL. Do not distribute copies of game, Unity, Harmony, or BepInEx DLLs. To restore vanilla refresh behavior, remove the plugin and restart the game. No character-data migration is required.
+Install only the plugin DLL. Do not distribute copies of game, Unity, Harmony, or BepInEx DLLs. To restore vanilla protection timing, set PreventRefresh=false and DurationSeconds=-1, then restart the game, or remove the plugin. No character-data migration is required.
 
 ## Build and formatting
 
@@ -70,3 +81,11 @@ Use a disposable character and world. Compare against an otherwise identical pro
 9. Repeat under strict vanilla death settings. This plugin must not prevent vanilla item deletion or full skill deletion on its own.
 
 For failures, retain the relevant log section, installed-mod list, world settings, and observed remaining protection. The patch does not suppress death exceptions. Runtime Harmony installation and multiplayer have not been tested in a running game.
+
+Additional configuration checks:
+
+- With PreventRefresh=false and DurationSeconds=-1, repeated deaths must refresh protection as in vanilla.
+- With DurationSeconds=60, a new protection window must expire after approximately 60 seconds; test with PreventRefresh both true and false.
+- Restart and switch worlds/characters; the configured duration must apply to the newly selected local character.
+- Confirm remote player durations are not modified locally. Test DurationSeconds=0 and restoration to -1 after a restart.
+- With SecondChance, compare both refresh settings and a custom duration; bank creation must follow the resulting protection state.
