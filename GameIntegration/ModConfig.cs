@@ -28,20 +28,17 @@ namespace ConfigurableNoSkillDrain
             ProtectionDurationSeconds = configFile.Bind(
                 "Protection",
                 "DurationSeconds",
-                -1,
+                600,
                 new ConfigDescription(
-                    "No Skill Drain duration in seconds. -1 keeps the game's duration. 0 gives a zero-length window. Restart the game after changing this setting.",
-                    new AcceptableValueRange<int>(-1, int.MaxValue)
+                    "No Skill Drain duration in seconds. Default: 600 (10 minutes). 0 gives a zero-length window. Negative values are not allowed. Restart the game after changing this setting.",
+                    new AcceptableValueRange<int>(0, int.MaxValue)
                 )
             );
         }
 
         public void ApplyDuration(Player player)
         {
-            if (ProtectionDurationSeconds.Value >= 0)
-            {
-                player.m_hardDeathCooldown = ProtectionDurationSeconds.Value;
-            }
+            player.m_hardDeathCooldown = ProtectionDurationSeconds.Value;
         }
     }
 }
