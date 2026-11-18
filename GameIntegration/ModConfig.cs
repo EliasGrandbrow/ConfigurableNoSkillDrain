@@ -4,16 +4,26 @@ namespace ConfigurableNoSkillDrain
 {
     internal sealed class ModConfig
     {
-        public ConfigEntry<bool> AllowTimerResetOnDeath { get; }
+        public ConfigEntry<TimerResetMode> TimerResetOnDeath { get; }
+        public ConfigEntry<int> DeathReductionSeconds { get; }
         public ConfigEntry<int> ProtectionDurationSeconds { get; }
 
         public ModConfig(ConfigFile configFile)
         {
-            AllowTimerResetOnDeath = configFile.Bind(
+            TimerResetOnDeath = configFile.Bind(
                 "Protection",
-                "AllowTimerResetOnDeath",
-                false,
-                "Allow deaths to reset the No Skill Drain timer and restart its full duration, as in vanilla."
+                "TimerResetOnDeath",
+                TimerResetMode.Preserve,
+                "Reset: restart protection on every death, as in vanilla. Preserve: keep the existing window on protected deaths. ReduceRemaining: subtract DeathReductionSeconds from its remaining duration."
+            );
+            DeathReductionSeconds = configFile.Bind(
+                "Protection",
+                "DeathReductionSeconds",
+                30,
+                new ConfigDescription(
+                    "Seconds of remaining protection lost on each protected death in ReduceRemaining mode. Has no effect in other modes.",
+                    new AcceptableValueRange<int>(0, int.MaxValue)
+                )
             );
             ProtectionDurationSeconds = configFile.Bind(
                 "Protection",

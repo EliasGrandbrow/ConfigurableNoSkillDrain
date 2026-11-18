@@ -1,12 +1,12 @@
 # Configurable No Skill Drain 0.1.0
 
-A client-side BepInEx micromod for Valheim that configures No Skill Drain duration and optionally prevents protected deaths from restarting the window.
+A client-side BepInEx micromod for Valheim that configures No Skill Drain duration and how repeated deaths affect the existing protection window.
 
 ## Behavior
 
 Vanilla Player.OnDeath resets m_timeSinceDeath to zero on every death. A death during the existing protection window therefore starts that window again.
 
-When AllowTimerResetOnDeath is disabled, a Harmony Prefix checks whether the local player is already protected and, only then, stores the current m_timeSinceDeath in per-call __state. A Finalizer restores that value after the death handler. Unprotected deaths retain the vanilla reset and start a new protection window. The timer continues advancing normally between deaths; it is not frozen.
+A Harmony Prefix checks whether the local player is already protected. Reset leaves the vanilla reset unchanged. Preserve stores the current m_timeSinceDeath in per-call __state; ReduceRemaining stores that elapsed time plus DeathReductionSeconds. A Finalizer writes the stored value after the death handler. Increasing elapsed time shortens the remaining protection; a reduction exceeding the remaining duration expires it. Unprotected deaths retain the vanilla reset and start a new protection window. The timer continues advancing normally between deaths; it is not frozen.
 
 - The configured duration is applied to m_hardDeathCooldown when Player.SetLocalPlayer selects the local character. No change to skill-loss amounts, XP, items, tombstones, respawning, or character save data.
 - Configuration is loaded by BepInEx; there is no additional runtime update loop.
@@ -21,7 +21,8 @@ BepInEx creates `BepInEx/config/zortnag.configurablenoskilldrain.cfg` on first l
 
 | Section | Key | Default | Meaning |
 |---|---|---:|---|
-| Protection | AllowTimerResetOnDeath | false | Allow vanilla timer reset on death; false preserves an existing protection window |
+| Protection | TimerResetOnDeath | Preserve | Reset: vanilla restart; Preserve: retain the window; ReduceRemaining: shorten the window on protected deaths |
+| Protection | DeathReductionSeconds | 30 | Remaining seconds lost per protected death in ReduceRemaining mode; ignored in other modes |
 | Protection | DurationSeconds | -1 | Override protection duration in seconds; -1 preserves the game's value, 0 gives a zero-length window |
 
 The options are independent. Restart the game after changing settings. The duration applies when selecting the local character, including after switching characters/worlds, and does not affect remote characters. No timer is added or stored in character custom data. A zero-length window follows the game's timer comparison; this is not a separate switch disabling every vanilla protection behavior.
@@ -30,7 +31,7 @@ The options are independent. Restart the game after changing settings. The durat
 
 No SecondChance dependency exists. Each mod can be installed and used alone. Configurable No Skill Drain changes protection timing; SecondChance controls recoverable XP banks when installed separately. Their roles should remain independent.
 
-The current SecondChance build does not restore the timer itself. The two mods do not require a relative Harmony patch order: SecondChance observes protection and handles banks, while this mod restores the pre-death timer after protected deaths. Installing a legacy SecondChance build that also restores the timer is redundant and should be avoided for a clean test.
+The current SecondChance build does not restore the timer itself. The two mods do not require a relative Harmony patch order: SecondChance observes protection and handles banks, while this mod applies the configured timer result after protected deaths. Installing a legacy SecondChance build that also restores the timer is redundant and should be avoided for a clean test.
 
 Other mods that change m_timeSinceDeath, m_hardDeathCooldown, or replace Player.OnDeath can conflict. This plugin does not require server installation for its intended local-character behavior; actual multiplayer behavior still requires in-game verification. With vanilla full skill deletion, that deletion remains vanilla unless another mod changes it.
 
@@ -44,7 +45,7 @@ The plugin compiles against the locally installed game and BepInEx libraries. No
 2. Copy dist/ConfigurableNoSkillDrain.dll into that profile's BepInEx/plugins/ConfigurableNoSkillDrain/ directory.
 3. Launch the modded game and check BepInEx/LogOutput.log for the plugin-loaded message and absence of patch errors.
 
-Install only the plugin DLL. Do not distribute copies of game, Unity, Harmony, or BepInEx DLLs. To restore vanilla protection timing, set AllowTimerResetOnDeath=true and DurationSeconds=-1, then restart the game, or remove the plugin. No character-data migration is required.
+Install only the plugin DLL. Do not distribute copies of game, Unity, Harmony, or BepInEx DLLs. To restore vanilla protection timing, set TimerResetOnDeath=Reset and DurationSeconds=-1, then restart the game, or remove the plugin. No character-data migration is required.
 
 ## Build and formatting
 
@@ -84,8 +85,10 @@ For failures, retain the relevant log section, installed-mod list, world setting
 
 Additional configuration checks:
 
-- With AllowTimerResetOnDeath=true and DurationSeconds=-1, repeated deaths must refresh protection as in vanilla.
-- With DurationSeconds=60, a new protection window must expire after approximately 60 seconds; test with AllowTimerResetOnDeath both true and false.
+- With TimerResetOnDeath=Reset and DurationSeconds=-1, repeated deaths must refresh protection as in vanilla.
+- With DurationSeconds=60, a new protection window must expire after approximately 60 seconds; test with all three TimerResetOnDeath modes.
 - Restart and switch worlds/characters; the configured duration must apply to the newly selected local character.
 - Confirm remote player durations are not modified locally. Test DurationSeconds=0 and restoration to -1 after a restart.
-- With SecondChance, compare both refresh settings and a custom duration; bank creation must follow the resulting protection state.
+- With SecondChance, compare all three modes and a custom duration; bank creation must follow the resulting protection state.
+- With ReduceRemaining, DeathReductionSeconds=30 and 120 seconds remaining, a protected death should leave approximately 90 seconds. Repeated protected deaths should subtract the reduction each time.
+- Test a zero reduction (same as Preserve), a reduction greater than the remaining window (protection expires), and an unprotected death (a fresh full window starts without an immediate reduction).

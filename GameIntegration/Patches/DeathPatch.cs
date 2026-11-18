@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace ConfigurableNoSkillDrain
 {
-    /// <summary>Preserves the timer of an already protected local death without changing other death behavior.</summary>
+    /// <summary>Applies the configured timer behavior after a protected local death.</summary>
     [HarmonyPatch(typeof(Player), nameof(Player.OnDeath))]
     internal static class DeathPatch
     {
@@ -25,7 +25,8 @@ namespace ConfigurableNoSkillDrain
         private static void Prefix(Player __instance, out float? __state)
         {
             __state = null;
-            if (__instance != Player.m_localPlayer || Plugin.ModConfig?.AllowTimerResetOnDeath.Value != false)
+            var modConfig = Plugin.ModConfig;
+            if (__instance != Player.m_localPlayer || modConfig == null)
             {
                 return;
             }
@@ -33,7 +34,13 @@ namespace ConfigurableNoSkillDrain
             float timeSinceDeath = (float)_deathTime.GetValue(__instance);
             if (timeSinceDeath <= __instance.m_hardDeathCooldown)
             {
-                __state = timeSinceDeath;
+                __state = modConfig.TimerResetOnDeath.Value switch
+                {
+                    TimerResetMode.Reset => null,
+                    TimerResetMode.Preserve => timeSinceDeath,
+                    TimerResetMode.ReduceRemaining => timeSinceDeath + modConfig.DeathReductionSeconds.Value,
+                    _ => throw new ArgumentOutOfRangeException(nameof(modConfig.TimerResetOnDeath)),
+                };
             }
         }
 
