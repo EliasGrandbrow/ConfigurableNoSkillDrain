@@ -1,6 +1,14 @@
 # Configurable No Skill Drain
 
-Customize Valheim's No skill drain protection: change its duration, allow repeated deaths to restart it, or make each protected death shorten the remaining time.
+Ever died to a boss, then died again, and again, and again—once a minute—and only lost skills on the first death?
+
+Then you start getting better. You survive for ten minutes, die again, and lose skills a second time.
+
+You improved. The game punished you for it. That's dumb.
+
+This mod lets you change how No skill drain protection works: adjust its duration, stop repeated deaths from restarting the timer, or shorten the remaining protection with each protected death.
+
+Or, if you're not looking to make things harder, you can simply change how long the protection lasts.
 
 This is a client-side mod. It changes protection timing, not the amount of skill XP lost on an unprotected death, item loss, or tombstones.
 
