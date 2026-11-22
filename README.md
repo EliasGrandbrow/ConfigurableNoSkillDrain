@@ -2,6 +2,8 @@
 
 A client-side BepInEx micromod for Valheim that configures No Skill Drain duration and how repeated deaths affect the existing protection window.
 
+Timer details and duration-change examples: [English](TIMER.md) | [Русский](TIMER.ru.md).
+
 ## Behavior
 
 Vanilla Player.OnDeath resets m_timeSinceDeath to zero on every death. A death during the existing protection window therefore starts that window again.
@@ -37,7 +39,7 @@ Other mods that change m_timeSinceDeath, m_hardDeathCooldown, or replace Player.
 
 ## Status
 
-The plugin compiles against the locally installed game and BepInEx libraries. No in-game or multiplayer run has been performed. Compilation is not a Harmony runtime or gameplay test. There are no fake game-class tests in this project.
+The plugin compiles against the locally installed game and BepInEx libraries. Manual testing has started and the profile log confirms successful plugin loading; the full test matrix and multiplayer behavior are not yet verified. Compilation is not a Harmony runtime or gameplay test. There are no fake game-class tests in this project.
 
 ## Install
 
@@ -81,7 +83,7 @@ Use a disposable character and world. Compare against an otherwise identical pro
 8. After SecondChance's timer logic has been removed, test the mods separately and together. Banks should work in all cases; protection should refresh with SecondChance alone and retain its original expiry when this micromod is present.
 9. Repeat under strict vanilla death settings. This plugin must not prevent vanilla item deletion or full skill deletion on its own.
 
-For failures, retain the relevant log section, installed-mod list, world settings, and observed remaining protection. The patch does not suppress death exceptions. Runtime Harmony installation and multiplayer have not been tested in a running game.
+For failures, retain the relevant log section, installed-mod list, world settings, and observed remaining protection. The patch does not suppress death exceptions. Successful plugin loading has been observed in the profile log; the complete gameplay matrix and multiplayer behavior remain unverified.
 
 Additional configuration checks:
 
