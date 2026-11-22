@@ -35,10 +35,5 @@ namespace ConfigurableNoSkillDrain
                 )
             );
         }
-
-        public void ApplyDuration(Player player)
-        {
-            player.m_hardDeathCooldown = ProtectionDurationSeconds.Value;
-        }
     }
 }

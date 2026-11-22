@@ -8,9 +8,10 @@ namespace ConfigurableNoSkillDrain
     {
         private static void Postfix(Player __instance)
         {
-            if (__instance == Player.m_localPlayer)
+            var modConfig = Plugin.ModConfig;
+            if (__instance == Player.m_localPlayer && modConfig != null)
             {
-                Plugin.ModConfig?.ApplyDuration(__instance);
+                __instance.m_hardDeathCooldown = modConfig.ProtectionDurationSeconds.Value;
             }
         }
     }
