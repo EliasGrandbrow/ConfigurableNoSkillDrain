@@ -51,4 +51,4 @@ Removing the mod and restarting restores vanilla total duration and reset behavi
 
 ## Compatibility
 
-Works independently of SecondChance. Mods that alter the same death-protection timer, protection duration, or death handler may conflict. The mod does not prevent full skill deletion imposed by the strictest vanilla death settings.
+Mods that alter the same death-protection timer, protection duration, or death handler may conflict.
