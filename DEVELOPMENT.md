@@ -2,8 +2,6 @@
 
 A client-side BepInEx micromod for Valheim that configures No Skill Drain duration and how repeated deaths affect the existing protection window.
 
-Timer details and duration-change examples: [English](TIMER.md) | [Русский](TIMER.ru.md).
-
 ## Behavior
 
 Vanilla Player.OnDeath resets m_timeSinceDeath to zero on every death. A death during the existing protection window therefore starts that window again.
