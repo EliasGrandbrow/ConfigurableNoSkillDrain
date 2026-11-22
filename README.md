@@ -24,7 +24,7 @@ All settings are in the `Protection` section. Save configuration changes and ful
 
 A death after protection has expired starts a new full window in either reset mode. The time reduction is not applied to that newly started window.
 
-`DurationSeconds = 0` gives a zero-length window. At the exact timer boundary, the game's normal protection comparison still applies.
+`DurationSeconds = 0` removes the protection period after death.
 
 ## Examples
 
