@@ -38,3 +38,7 @@ Use a disposable character. Save configuration changes and fully restart the gam
 5. **Re-entry and character switch:** after restarting or selecting another character, the configured duration applies. Changing duration also changes an existing window using the saved elapsed timer; shortening and then lengthening may end and reactivate protection without a new death.
 
 When a check fails, retain the installed build/commit, effective config, reproduction steps, observed remainder, and relevant BepInEx log section.
+
+## Console reload command
+
+The noskilldrain reload command reads the config and immediately applies duration to the current local character on the main thread. Other settings are read from memory by the death patch. No filesystem reads were added to death handling. The command does not require devcommands or server administration. The game console must be enabled in the launch setup. This command was added after the user-reported manual pass and still needs in-game verification: test reloading while protected, with no active character, invalid usage, and changing each setting without leaving the world.

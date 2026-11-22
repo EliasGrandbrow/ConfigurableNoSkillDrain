@@ -14,7 +14,7 @@ Client-side mod.
 
 ## Settings
 
-All settings are in the `Protection` section. Save configuration changes and fully restart the game for them to take effect.
+All settings are in the `Protection` section. Save configuration changes, then run `noskilldrain reload` in the game console to apply them without leaving the world. Restarting the game also loads the changes.
 
 | Setting | Default | Effect |
 |---|---|---|
@@ -38,7 +38,7 @@ With 120 seconds remaining and a 30-second reduction, a protected death leaves a
 
 ## Changing duration and removing the mod
 
-Changing `DurationSeconds` also affects existing protection after a restart. It does not grant a fresh full window.
+Changing `DurationSeconds` also affects existing protection after reloading settings or restarting. It does not grant a fresh full window.
 
 For example, if five minutes have elapsed in a ten-minute window:
 
