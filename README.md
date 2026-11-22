@@ -8,7 +8,7 @@ Timer details and duration-change examples: [English](TIMER.md) | [Русски�
 
 Vanilla Player.OnDeath resets m_timeSinceDeath to zero on every death. A death during the existing protection window therefore starts that window again.
 
-A Harmony Prefix checks whether the local player is already protected. Reset leaves the vanilla reset unchanged. Preserve stores the current m_timeSinceDeath in per-call __state; ReduceRemaining stores that elapsed time plus LostOnDeathSeconds. A Finalizer writes the stored value after the death handler. Increasing elapsed time shortens the remaining protection; a reduction exceeding the remaining duration expires it. Unprotected deaths retain the vanilla reset and start a new protection window. The timer continues advancing normally between deaths; it is not frozen.
+A Harmony Prefix checks whether the local player is protected and timer reset is disabled. If so, it stores m_timeSinceDeath plus LostOnDeathSeconds in per-call __state. A Finalizer writes the stored value after the death handler. Increasing elapsed time shortens the remaining protection; a reduction exceeding the remaining duration expires it. Unprotected deaths retain the vanilla reset and start a new protection window. The timer continues advancing normally between deaths; it is not frozen.
 
 - The configured duration is applied to m_hardDeathCooldown when Player.SetLocalPlayer selects the local character. No change to skill-loss amounts, XP, items, tombstones, respawning, or character save data.
 - Configuration is loaded by BepInEx; there is no additional runtime update loop.
@@ -23,8 +23,8 @@ BepInEx creates `BepInEx/config/zortnag.configurablenoskilldrain.cfg` on first l
 
 | Section | Key | Default | Meaning |
 |---|---|---:|---|
-| Protection | TimerResetOnDeath | Preserve | Reset: vanilla restart; Preserve: retain the window; ReduceRemaining: shorten the window on protected deaths |
-| Protection | LostOnDeathSeconds | 30 | Remaining seconds lost per protected death in ReduceRemaining mode; ignored in other modes |
+| Protection | AllowTimerResetOnDeath | false | Allow vanilla reset; otherwise preserve the timer and subtract LostOnDeathSeconds |
+| Protection | LostOnDeathSeconds | 0 | Remaining seconds lost on protected deaths when reset is disabled; zero preserves the window |
 | Protection | DurationSeconds | 600 | Protection duration in seconds; nonnegative values only, 0 gives a zero-length window |
 
 The options are independent. Restart the game after changing settings. The duration applies when selecting the local character, including after switching characters/worlds, and does not affect remote characters. No timer is added or stored in character custom data. A zero-length window follows the game's timer comparison; this is not a separate switch disabling every vanilla protection behavior.
@@ -47,7 +47,7 @@ The plugin compiles against the locally installed game and BepInEx libraries. Ma
 2. Copy dist/ConfigurableNoSkillDrain.dll into that profile's BepInEx/plugins/ConfigurableNoSkillDrain/ directory.
 3. Launch the modded game and check BepInEx/LogOutput.log for the plugin-loaded message and absence of patch errors.
 
-Install only the plugin DLL. Do not distribute copies of game, Unity, Harmony, or BepInEx DLLs. To restore vanilla protection timing, set TimerResetOnDeath=Reset and DurationSeconds=600, then restart the game, or remove the plugin. No character-data migration is required.
+Install only the plugin DLL. Do not distribute copies of game, Unity, Harmony, or BepInEx DLLs. To restore vanilla protection timing, set AllowTimerResetOnDeath=true and DurationSeconds=600, then restart the game, or remove the plugin. No character-data migration is required.
 
 ## Build and formatting
 
@@ -87,10 +87,12 @@ For failures, retain the relevant log section, installed-mod list, world setting
 
 Additional configuration checks:
 
-- With TimerResetOnDeath=Reset and DurationSeconds=600, repeated deaths must refresh protection as in vanilla.
-- With DurationSeconds=60, a new protection window must expire after approximately 60 seconds; test with all three TimerResetOnDeath modes.
+- With AllowTimerResetOnDeath=true and DurationSeconds=600, repeated deaths must refresh protection as in vanilla.
+- With DurationSeconds=60, a new protection window must expire after approximately 60 seconds; test with both values of AllowTimerResetOnDeath.
 - Restart and switch worlds/characters; the configured duration must apply to the newly selected local character.
 - Confirm remote player durations are not modified locally. Test DurationSeconds=0 and restoration to 600 after a restart.
-- With SecondChance, compare all three modes and a custom duration; bank creation must follow the resulting protection state.
-- With ReduceRemaining, LostOnDeathSeconds=30 and 120 seconds remaining, a protected death should leave approximately 90 seconds. Repeated protected deaths should subtract the reduction each time.
-- Test a zero reduction (same as Preserve), a reduction greater than the remaining window (protection expires), and an unprotected death (a fresh full window starts without an immediate reduction).
+- With SecondChance, compare both reset settings and a custom duration; bank creation must follow the resulting protection state.
+- With AllowTimerResetOnDeath=false, LostOnDeathSeconds=30 and 120 seconds remaining, a protected death should leave approximately 90 seconds. Repeated protected deaths should subtract the reduction each time.
+- Test a zero reduction (preserves the timer), a reduction greater than the remaining window (protection expires), and an unprotected death (a fresh full window starts without an immediate reduction).
+
+AllowTimerResetOnDeath replaces the old TimerResetOnDeath enum. The old key is no longer used; review the new settings after updating. Defaults are reset disabled and zero loss, matching the old Preserve mode. To retain the old ReduceRemaining behavior, set a positive LostOnDeathSeconds.

@@ -8,13 +8,12 @@ The config belongs to the selected mod-manager profile: `BepInEx/config/zortnag.
 
 | Setting | Default | Behavior |
 |---|---|---|
-| TimerResetOnDeath | Preserve | Selects the repeated-death behavior described below |
-| LostOnDeathSeconds | 30 | Seconds removed from remaining protection in ReduceRemaining mode only |
+| AllowTimerResetOnDeath | false | Allows a fresh protection window on death; otherwise preserves the timer and applies LostOnDeathSeconds |
+| LostOnDeathSeconds | 0 | Seconds lost on protected deaths if reset is disabled; zero preserves the remaining window |
 | DurationSeconds | 600 | Total protection duration in seconds; negative values are rejected/clamped by the config range |
 
-- `Reset`: every death starts a new full protection window, as in vanilla.
-- `Preserve`: a protected death keeps the existing timer instead of restarting it.
-- `ReduceRemaining`: a protected death keeps the existing timer and additionally removes `LostOnDeathSeconds` from the remaining window.
+- `AllowTimerResetOnDeath = true`: every death restarts the full window; LostOnDeathSeconds is ignored.
+- `AllowTimerResetOnDeath = false`: a protected death preserves the timer and reduces remaining protection by LostOnDeathSeconds. Zero preserves the remainder.
 
 An unprotected death starts a fresh full window in every mode. It does not immediately receive the reduction. `DurationSeconds = 0` sets a zero-length window; the game's exact timer-boundary comparison still applies.
 
@@ -28,7 +27,7 @@ Conceptually:
 remaining protection = max(0, configured duration - stored elapsed timer)
 ```
 
-In ReduceRemaining mode the mod increases the elapsed timer by the configured loss. Therefore this stored value can include both actual elapsed play and reductions applied by the mod. The displayed status is synchronized by the game with these timer values. Expiry does not clear the elapsed timer.
+When AllowTimerResetOnDeath is false the mod increases the elapsed timer by the configured loss. Therefore this stored value can include both actual elapsed play and reductions applied by the mod. The displayed status is synchronized by the game with these timer values. Expiry does not clear the elapsed timer.
 
 The mod does not introduce its own offline timer or character custom-data record. World/character switches use the timer loaded by the vanilla game, not an independently maintained world-specific protection bank.
 
@@ -43,3 +42,5 @@ The mod does not introduce its own offline timer or character custom-data record
 ## Verification status
 
 The user has started manual testing, and the profile log confirms that the plugin loads. The documented duration-change and death-mode boundary cases are expected behavior derived from the implementation; they are not all recorded in-game passes. Test them on a disposable character. Keep the effective config, installed DLL/build, and relevant log section when reporting a mismatch.
+
+AllowTimerResetOnDeath replaces the old TimerResetOnDeath enum. The old key is no longer used; review the new settings after updating. Defaults are reset disabled and zero loss, matching the old Preserve mode. To retain the old ReduceRemaining behavior, set a positive LostOnDeathSeconds.

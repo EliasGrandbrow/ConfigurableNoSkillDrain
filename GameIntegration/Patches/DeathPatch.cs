@@ -26,7 +26,7 @@ namespace ConfigurableNoSkillDrain
         {
             __state = null;
             var modConfig = Plugin.ModConfig;
-            if (__instance != Player.m_localPlayer || modConfig == null)
+            if (__instance != Player.m_localPlayer || modConfig == null || modConfig.AllowTimerResetOnDeath.Value)
             {
                 return;
             }
@@ -34,13 +34,7 @@ namespace ConfigurableNoSkillDrain
             float timeSinceDeath = (float)_deathTime.GetValue(__instance);
             if (timeSinceDeath <= __instance.m_hardDeathCooldown)
             {
-                __state = modConfig.TimerResetOnDeath.Value switch
-                {
-                    TimerResetMode.Reset => null,
-                    TimerResetMode.Preserve => timeSinceDeath,
-                    TimerResetMode.ReduceRemaining => timeSinceDeath + modConfig.LostOnDeathSeconds.Value,
-                    _ => throw new ArgumentOutOfRangeException(nameof(modConfig.TimerResetOnDeath)),
-                };
+                __state = timeSinceDeath + modConfig.LostOnDeathSeconds.Value;
             }
         }
 
