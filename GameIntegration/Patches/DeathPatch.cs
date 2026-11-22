@@ -1,5 +1,4 @@
 using System;
-using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 
@@ -9,19 +8,6 @@ namespace ConfigurableNoSkillDrain
     [HarmonyPatch(typeof(Player), nameof(Player.OnDeath))]
     internal static class DeathPatch
     {
-        private static readonly FieldInfo _deathTime = AccessTools.Field(typeof(Player), "m_timeSinceDeath")
-            ?? throw new MissingFieldException("Player.m_timeSinceDeath");
-
-        /// <summary>Checks the expected timer field before installing the patch.</summary>
-        /// <exception cref="InvalidOperationException">The installed game's timer field is not a float.</exception>
-        public static void ValidateGameApi()
-        {
-            if (_deathTime.FieldType != typeof(float))
-            {
-                throw new InvalidOperationException("Player.m_timeSinceDeath must be a float.");
-            }
-        }
-
         private static void Prefix(Player __instance, out float? __state)
         {
             __state = null;
@@ -31,7 +17,7 @@ namespace ConfigurableNoSkillDrain
                 return;
             }
 
-            float timeSinceDeath = (float)_deathTime.GetValue(__instance);
+            float timeSinceDeath = __instance.GetTimeSinceDeath();
             if (timeSinceDeath <= __instance.m_hardDeathCooldown)
             {
                 __state = timeSinceDeath + modConfig.LostOnDeathSeconds.Value;
@@ -44,7 +30,7 @@ namespace ConfigurableNoSkillDrain
             {
                 try
                 {
-                    _deathTime.SetValue(__instance, __state.Value);
+                    __instance.SetTimeSinceDeath(__state.Value);
                 }
                 catch (Exception exception)
                 {

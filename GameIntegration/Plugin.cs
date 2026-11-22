@@ -18,7 +18,7 @@ namespace ConfigurableNoSkillDrain
             try
             {
                 ModConfig = new ModConfig(Config);
-                DeathPatch.ValidateGameApi();
+                PlayerExtensions.ValidateGameApi();
                 _harmony = new Harmony(Id);
                 _harmony.PatchAll(typeof(Plugin).Assembly);
                 Logger.LogInfo($"Configurable No Skill Drain {BuildInfo.Version} loaded.");
