@@ -14,7 +14,7 @@ namespace ConfigurableNoSkillDrain
 
         /// <summary>Checks the expected timer field before installing the patch.</summary>
         /// <exception cref="InvalidOperationException">The installed game's timer field is not a float.</exception>
-        internal static void ValidateGameApi()
+        public static void ValidateGameApi()
         {
             if (_deathTime.FieldType != typeof(float))
             {
