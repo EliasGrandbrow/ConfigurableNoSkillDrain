@@ -1,6 +1,6 @@
 # Project rules
 
-- Keep this micromod independent of SecondChance and any recovery-bank implementation.
+- Keep this micromod independent of Death Experience and any recovery-bank implementation.
 - Commit each completed logical change with a concise English message; exclude unrelated user changes.
 - Write all code comments, XML documentation, and project documentation in English.
 - Put each class, struct, or enum in a separate file. Keep auto-properties on one line.
