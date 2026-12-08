@@ -21,7 +21,11 @@ namespace ConfigurableNoSkillDrain
                 PlayerExtensions.ValidateGameApi();
                 _harmony = new Harmony(Id);
                 _harmony.PatchAll(typeof(Plugin).Assembly);
-                _ = new Terminal.ConsoleCommand("noskilldrain", "reload - reload protection settings from disk", ReloadSettings);
+                _ = new Terminal.ConsoleCommand(
+                    "configurablenoskilldrain",
+                    "reload - reload protection settings from disk",
+                    ReloadSettings
+                );
                 Logger.LogInfo($"Configurable No Skill Drain {BuildInfo.Version} loaded.");
             }
             catch (Exception exception)
@@ -41,7 +45,7 @@ namespace ConfigurableNoSkillDrain
         {
             if (args.Args.Length != 2 || !string.Equals(args.Args[1], "reload", StringComparison.OrdinalIgnoreCase))
             {
-                args.Context.AddString("Usage: noskilldrain reload");
+                args.Context.AddString("Usage: configurablenoskilldrain reload");
                 return;
             }
             if (!enabled || ModConfig == null)

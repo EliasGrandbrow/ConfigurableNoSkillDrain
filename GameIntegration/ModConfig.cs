@@ -30,7 +30,7 @@ namespace ConfigurableNoSkillDrain
                 "DurationSeconds",
                 600,
                 new ConfigDescription(
-                    "No Skill Drain duration in seconds. Default: 600 (10 minutes). 0 gives a zero-length window. Negative values are not allowed. Run noskilldrain reload or restart the game after changing this setting.",
+                    "No Skill Drain duration in seconds. Default: 600 (10 minutes). 0 gives a zero-length window. Negative values are not allowed. Run configurablenoskilldrain reload or restart the game after changing this setting.",
                     new AcceptableValueRange<int>(0, int.MaxValue)
                 )
             );

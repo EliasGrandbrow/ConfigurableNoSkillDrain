@@ -25,7 +25,7 @@ Copy the DLL to `BepInEx/plugins/ConfigurableNoSkillDrain/` in the active client
 
 Protection uses `Player.m_timeSinceDeath` and `m_hardDeathCooldown`. A postfix on `Player.SetLocalPlayer` applies the configured duration. The death prefix captures the elapsed timer plus the configured reduction only for a protected local death with timer reset disabled. The finalizer restores that value and returns the original death-handler exception unchanged; restoration failures are logged.
 
-`noskilldrain reload` reads the configuration and applies duration to the current local character on the main thread. The death patch reads the other settings from memory. Reload requires the game console, but neither `devcommands` nor server administration.
+`configurablenoskilldrain reload` reads the configuration and applies duration to the current local character on the main thread. The death patch reads the other settings from memory. Reload requires the game console, but neither `devcommands` nor server administration.
 
 See [Testing](TESTING.md) for manual checks and recorded verification status.
 

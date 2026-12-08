@@ -20,7 +20,7 @@ Restart the game between configurations in this section to check startup loading
 
 ## Console reload
 
-1. While protected, edit each setting in `BepInEx/config/zortnag.configurablenoskilldrain.cfg`, save, and run `noskilldrain reload`. Expect a success message. Check duration changes immediately and reset/reduction changes on the next death without leaving the world.
+1. While protected, edit each setting in `BepInEx/config/zortnag.configurablenoskilldrain.cfg`, save, and run `configurablenoskilldrain reload`. Expect a success message. Check duration changes immediately and reset/reduction changes on the next death without leaving the world.
 2. Repeat the shortening and lengthening check above using reload instead of restarting. Expect the same elapsed-timer behavior, without a fresh window.
 3. Run the command with missing or extra arguments. Expect usage text and no settings reload.
 4. If the console is available without an active character, reload there, then enter a world. Expect no exception and the new settings to apply to the selected character.

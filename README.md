@@ -14,7 +14,7 @@ Client-side mod.
 
 ## Configuration
 
-After the first launch, edit `BepInEx/config/zortnag.configurablenoskilldrain.cfg`. All settings are in the `Protection` section. Save configuration changes, then run `noskilldrain reload` in the game console to apply them without leaving the world. Restarting the game also loads the changes.
+After the first launch, edit `BepInEx/config/zortnag.configurablenoskilldrain.cfg`. All settings are in the `Protection` section. Save configuration changes, then run `configurablenoskilldrain reload` in the game console to apply them without leaving the world. Restarting the game also loads the changes.
 
 | Setting | Default | Effect |
 |---|---|---|
