@@ -8,6 +8,7 @@ Use PowerShell, the .NET 10 SDK, an installed copy of Valheim, and BepInEx 5 for
 ./format.ps1
 ./format.ps1 -Check
 ./analyze.ps1 -Check
+./check.ps1
 ./build.ps1
 ```
 
@@ -28,3 +29,7 @@ Protection uses `Player.m_timeSinceDeath` and `m_hardDeathCooldown`. A postfix o
 `noskilldrain reload` reads the configuration and applies duration to the current local character on the main thread. The death patch reads the other settings from memory. Reload requires the game console, but neither `devcommands` nor server administration.
 
 See [Testing](TESTING.md) for manual checks and recorded verification status.
+
+## Shared tooling
+
+The local format.ps1, analyze.ps1, and check.ps1 delegate to ../scripts. Keep that folder next to the repository. Formatting uses this repository's pinned CSharpier and configuration. Analysis uses the shared diagnostics and discovers this repository's root C# projects and projects in folders ending in Checks. The check runner executes only those check projects; if none exist, it reports that no automated checks are available. Build scripts remain local to each repository.

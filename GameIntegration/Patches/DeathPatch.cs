@@ -17,7 +17,7 @@ namespace ConfigurableNoSkillDrain
                 return;
             }
 
-            float timeSinceDeath = __instance.GetTimeSinceDeath();
+            var timeSinceDeath = __instance.GetTimeSinceDeath();
             if (timeSinceDeath <= __instance.m_hardDeathCooldown)
             {
                 __state = timeSinceDeath + modConfig.LostOnDeathSeconds.Value;
