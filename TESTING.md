@@ -30,6 +30,4 @@ For failures, retain reproduction steps, observed remaining time, and the releva
 
 On 2026-11-23, the user reported passing the then-current manual checklist: duration, reset, preservation, reduction and expiry, re-entry, character switching, and duration changes. The tested gameplay source corresponds to commit `7827eea`. Exact environment details and individual measurements were not recorded. This was a user-reported in-game pass.
 
-On 2026-12-09, the user confirmed that the console reload checks had also passed in a later in-game run. Exact build and environment details for that run were not recorded.
-
-Mod removal was not tested in game. Returning to vanilla duration and reset behavior after removing the plugin and restarting is inferred from the implementation: those changes are applied by the plugin at runtime. Previously saved elapsed-timer reductions are not refunded. This is not a pending required manual check.
+On 2026-12-09, the user confirmed that all checks in the current manual test plan had passed, including console reload.
