@@ -12,9 +12,9 @@ Even if you're not looking to make things harder, you might still want to change
 
 Client-side mod.
 
-## Settings
+## Configuration
 
-All settings are in the `Protection` section. Save configuration changes, then run `noskilldrain reload` in the game console to apply them without leaving the world. Restarting the game also loads the changes.
+After the first launch, edit `BepInEx/config/zortnag.configurablenoskilldrain.cfg`. All settings are in the `Protection` section. Save configuration changes, then run `noskilldrain reload` in the game console to apply them without leaving the world. Restarting the game also loads the changes.
 
 | Setting | Default | Effect |
 |---|---|---|
@@ -52,3 +52,10 @@ Removing the mod and restarting restores vanilla total duration and reset behavi
 ## Compatibility
 
 Mods that alter the same death-protection timer, protection duration, or death handler may conflict.
+
+## Installation
+
+- **Manual installation.** Install BepInEx 5 for Valheim, create a `ConfigurableNoSkillDrain` folder under `BepInEx/plugins`, and copy `ConfigurableNoSkillDrain.dll` into it.
+- **Mod manager.** Follow your mod manager's installation instructions.
+
+Only the client needs the mod.
