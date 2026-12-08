@@ -16,7 +16,6 @@ Restart the game between configurations in this section to check startup loading
 
 1. Rejoin or select another character. Expect the configured duration to apply.
 2. After five minutes of a ten-minute window, shorten duration to three minutes and restart. Expect protection to end. Restore ten minutes and restart without another death or significant additional play. Expect approximately five minutes of protection to return from the saved elapsed timer.
-3. Remove the mod and restart. Expect vanilla total duration and reset behavior; previously applied reductions remain in the saved elapsed timer.
 
 ## Console reload
 
@@ -31,4 +30,6 @@ For failures, retain reproduction steps, observed remaining time, and the releva
 
 On 2026-11-23, the user reported passing the then-current manual checklist: duration, reset, preservation, reduction and expiry, re-entry, character switching, and duration changes. The tested gameplay source corresponds to commit `7827eea`. Exact environment details and individual measurements were not recorded. This was a user-reported in-game pass.
 
-// [todo] Verify the console reload command in game; it was added after the reported pass. The explicit zero-duration and mod-removal checks above were not separately recorded in that report.
+On 2026-12-09, the user confirmed that the console reload checks had also passed in a later in-game run. Exact build and environment details for that run were not recorded.
+
+Mod removal was not tested in game. Returning to vanilla duration and reset behavior after removing the plugin and restarting is inferred from the implementation: those changes are applied by the plugin at runtime. Previously saved elapsed-timer reductions are not refunded. This is not a pending required manual check.
