@@ -31,3 +31,5 @@ For failures, retain reproduction steps, observed remaining time, and the releva
 On 2026-11-23, the user reported passing the then-current manual checklist: duration, reset, preservation, reduction and expiry, re-entry, character switching, and duration changes. The tested gameplay source corresponds to commit `7827eea`. Exact environment details and individual measurements were not recorded. This was a user-reported in-game pass.
 
 On 2026-12-09, the user confirmed that all checks in the current manual test plan had passed, including console reload.
+
+The user also confirmed vanilla protection behavior after removing the mod and restarting, including on a character previously played with the mod.
