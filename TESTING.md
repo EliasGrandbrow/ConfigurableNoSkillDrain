@@ -16,6 +16,7 @@ Restart the game between configurations in this section to check startup loading
 
 1. Rejoin or select another character. Expect the configured duration to apply.
 2. After five minutes of a ten-minute window, shorten duration to three minutes and restart. Expect protection to end. Restore ten minutes and restart without another death or significant additional play. Expect approximately five minutes of protection to return from the saved elapsed timer.
+3. **Passed (user-confirmed, 2026-12-09): mod removal.** Remove the mod and restart the game. On a character previously played with the mod, die and confirm the vanilla ten-minute protection window. Die again during protection and confirm that the full window restarts.
 
 ## Console reload
 
@@ -31,5 +32,3 @@ For failures, retain reproduction steps, observed remaining time, and the releva
 On 2026-11-23, the user reported passing the then-current manual checklist: duration, reset, preservation, reduction and expiry, re-entry, character switching, and duration changes. The tested gameplay source corresponds to commit `7827eea`. Exact environment details and individual measurements were not recorded. This was a user-reported in-game pass.
 
 On 2026-12-09, the user confirmed that all checks in the current manual test plan had passed, including console reload.
-
-The user also confirmed vanilla protection behavior after removing the mod and restarting, including on a character previously played with the mod.
